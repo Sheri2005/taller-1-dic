@@ -47,3 +47,39 @@ Content-Type: application/json
 
 ### 6. Eliminar foto (204 No Content)
 DELETE {{api}}/fotos/21
+
+### 7. Crear álbum válido (201 Created)
+POST {{api}}/albumes
+Content-Type: application/json
+
+{
+  "nombre": "Galápagos",
+  "descripcion": "Viaje a las islas"
+}
+
+### 8. Error nombre duplicado (409 Conflict)
+POST {{api}}/albumes
+Content-Type: application/json
+
+{
+  "nombre": "Galápagos"
+}
+
+### 9. Error validación con mensaje en español (400 Bad Request)
+POST {{api}}/albumes
+Content-Type: application/json
+
+{
+  "nombre": ""
+}
+
+### 10. Actualizar álbum (200 OK)
+PATCH {{api}}/albumes/4
+Content-Type: application/json
+
+{
+  "descripcion": "Expedición a Galápagos"
+}
+
+### 11. Eliminar álbum (204 No Content)
+DELETE {{api}}/albumes/4

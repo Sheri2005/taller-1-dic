@@ -6,10 +6,12 @@ export class Album {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ length: 80 })
+  @Column({ unique: true })
   nombre: string;
 
-  // 1:N Un álbum tiene muchas fotos
+  @Column({ nullable: true })
+  descripcion: string;
+
   @OneToMany(() => Foto, (foto) => foto.album)
   fotos: Foto[];
 }
