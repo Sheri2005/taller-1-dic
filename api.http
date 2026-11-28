@@ -1,0 +1,49 @@
+@api = http://localhost:4000/api
+
+### 1. Error de validación en Query (400)
+GET {{api}}/fotos?limit=999
+
+### 2. Crear foto válida (201 Created)
+POST {{api}}/fotos
+Content-Type: application/json
+
+{
+  "titulo": "Cerro Santa Ana",
+  "calificacion": 4.8,
+  "ruta": "https://picsum.photos/id/1/600/400",
+  "albumId": 2,
+  "etiquetas": ["Ciudad", "faro"]
+}
+
+### 3. Error de validación en Body + campo prohibido (400)
+POST {{api}}/fotos
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "calificacion": 9,
+  "ruta": "no-url",
+  "hack": 1
+}
+
+### 4. Error de clave foránea traducido (400)
+POST {{api}}/fotos
+Content-Type: application/json
+
+{
+  "titulo": "Foto inválida",
+  "calificacion": 4,
+  "ruta": "https://picsum.photos/id/2/600/400",
+  "albumId": 99
+}
+
+### 5. Actualizar parcialmente (200 OK)
+PATCH {{api}}/fotos/21
+Content-Type: application/json
+
+{
+  "calificacion": 2.5
+}
+
+### 6. Eliminar foto (204 No Content)
+DELETE {{api}}/fotos/21
