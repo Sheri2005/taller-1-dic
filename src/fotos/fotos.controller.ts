@@ -11,35 +11,40 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { FotosService } from './fotos.service.js';
+import { Public, Roles } from '../auth/decorators.js';
+import { Rol } from '../usuarios/entities/usuario.entity.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
-import { UpdateFotoDto } from './dto/update-foto.dto.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
+import { UpdateFotoDto } from './dto/update-foto.dto.js';
+import { FotosService } from './fotos.service.js';
 
 @Controller('fotos')
 export class FotosController {
   constructor(private readonly fotosService: FotosService) {}
 
+  @Public()
   @Get()
   findAll(@Query() filtro: QueryFotosDto) {
     return this.fotosService.findAll(filtro);
   }
 
+  @Public()
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.fotosService.findOne(id);
   }
 
-  @Post()
+  @Post() // requiere sesión
   create(@Body() dto: CreateFotoDto) {
     return this.fotosService.create(dto);
   }
 
-  @Patch(':id')
+  @Patch(':id') // requiere sesión
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto) {
     return this.fotosService.update(id, dto);
   }
 
+  @Roles(Rol.ADMIN) // solo administradores
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(@Param('id', ParseIntPipe) id: number) {
