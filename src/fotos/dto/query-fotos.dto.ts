@@ -1,5 +1,6 @@
 import { Type } from 'class-transformer';
 import {
+  IsIn,
   IsInt,
   IsNumber,
   IsOptional,
@@ -11,40 +12,39 @@ import {
 export class QueryFotosDto {
   @IsOptional()
   @Type(() => Number)
-  @IsNumber()
-  @Min(0)
-  @Max(5)
-  min: number = 0;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  @Min(0)
-  @Max(5)
-  max: number = 5;
-
-  @IsOptional()
-  @IsString()
-  q?: string;
-
-  @IsOptional()
-  @IsString()
-  etiqueta?: string;
-
-  @IsOptional()
-  @IsString()
-  orden?: string;
-
-  @IsOptional()
-  @Type(() => Number)
   @IsInt()
   @Min(1)
-  page: number = 1;
+  page?: number;
 
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(50)
-  limit: number = 10;
+  limit?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  albumId?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(5)
+  minCalificacion?: number;
+
+  @IsOptional()
+  @IsString()
+  busqueda?: string;
+
+  @IsOptional()
+  @IsIn(['id', 'titulo', 'calificacion', 'creadoEn'])
+  orden?: 'id' | 'titulo' | 'calificacion' | 'creadoEn';
+
+  @IsOptional()
+  @IsIn(['ASC', 'DESC'])
+  direccion?: 'ASC' | 'DESC';
 }

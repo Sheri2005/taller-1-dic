@@ -83,3 +83,126 @@ Content-Type: application/json
 
 ### 11. Eliminar álbum (204 No Content)
 DELETE {{api}}/albumes/4
+
+### 12. Crear foto sin token (401 Unauthorized)
+POST {{api}}/fotos
+Content-Type: application/json
+
+{
+  "titulo": "Sin permiso",
+  "calificacion": 4,
+  "ruta": "https://picsum.photos/id/10/600/400"
+}
+
+### 13. Registrar usuario normal (201 Created)
+POST {{api}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "email": "ana@uees.edu.ec",
+  "password": "Secreta123"
+}
+
+### 14. Registrar correo duplicado (409 Conflict)
+POST {{api}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "email": "ana@uees.edu.ec",
+  "password": "Secreta123"
+}
+
+### 15. Login de Ana (200 OK) -> copia su access_token abajo
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@uees.edu.ec",
+  "password": "Secreta123"
+}
+
+### 16. Login de Admin (200 OK) -> copia su access_token abajo
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@album.com",
+  "password": "Admin12345"
+}
+
+@tokenAna = PEGA_AQUI_EL_TOKEN_DE_ANA
+@tokenAdmin = PEGA_AQUI_EL_TOKEN_DEL_ADMIN
+
+### 17. Ver perfil con token de Ana (200 OK)
+GET {{api}}/auth/perfil
+Authorization: Bearer {{tokenAna}}
+
+### 18. Eliminar foto con token de Ana (403 Forbidden)
+DELETE {{api}}/fotos/1
+Authorization: Bearer {{tokenAna}}
+
+### 19. Eliminar foto con token de Admin (204 No Content)
+DELETE {{api}}/fotos/1
+Authorization: Bearer {{tokenAdmin}}
+
+### 20. Crear foto como Ana (201 Created - incluye autor)
+POST {{api}}/fotos
+Authorization: Bearer {{tokenAna}}
+Content-Type: application/json
+
+{
+  "titulo": "Atardecer en el Malecón",
+  "calificacion": 4.9,
+  "ruta": "https://picsum.photos/id/55/600/400",
+  "albumId": 2
+}
+
+### 21. Registrar segundo usuario (Luis)
+POST {{api}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Luis",
+  "email": "luis@uees.edu.ec",
+  "password": "Secreta123"
+}
+
+### 22. Login de Luis -> copia su token abajo
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "luis@uees.edu.ec",
+  "password": "Secreta123"
+}
+
+@tokenLuis = PEGA_AQUI_EL_TOKEN_DE_LUIS
+
+### 23. Luis intenta editar la foto de Ana (403 Forbidden)
+PATCH {{api}}/fotos/21
+Authorization: Bearer {{tokenLuis}}
+Content-Type: application/json
+
+{
+  "titulo": "Editado por otro"
+}
+
+### 24. Ana edita su propia foto (200 OK)
+PATCH {{api}}/fotos/21
+Authorization: Bearer {{tokenAna}}
+Content-Type: application/json
+
+{
+  "titulo": "Atardecer actualizado por Ana"
+}
+
+### 25. Admin edita la foto de Ana (200 OK)
+PATCH {{api}}/fotos/21
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "calificacion": 5
+}
